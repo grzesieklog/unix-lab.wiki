@@ -95,3 +95,10 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  virsh net-start swglobal
  virsh net-autostart swglobal
  virsh net-list --all
+===Storage LVM===
+ pvcreate /dev/sdb /dev/sdc
+ vgcreate labraid /dev/sdb /dev/sdc
+ lvcreate --type raid1 -l 100%VG labraid -n labraid
+
+ /mnt/raid/   - mount LV labraid
+ /mnt/noraid/ - mount other disk
