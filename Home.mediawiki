@@ -37,6 +37,12 @@ Example used:
 ===Kernel Same-page Merging (KSM)===
 https://www.kernel.org/doc/Documentation/vm/ksm.txt
  apt install ksmtuned
+ hv:~# cat /sys/kernel/mm/ksm/max_page_sharing
+ 256
+ hv:~# cat /sys/kernel/mm/ksm/pages_shared
+ 57
+ hv:~# cat /sys/kernel/mm/ksm/pages_sharing
+ 3289
 ===Open vSwitch===
  ovs-vsctl add-br swglobal
  ovs-vsctl add-port swglobal vlan10 tag=10 \
