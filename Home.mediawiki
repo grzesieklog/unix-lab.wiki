@@ -30,3 +30,15 @@ Example used:
  Western Digital WD Blue WD5000AAKX 500GB 7200 RPM 16MB
  Western Digital WD Blue WD5000AAKX 500GB 7200 RPM 16MB
  Western Digital Blue Mobile WDC WD5000LPCX-75VHAT0 5400 rmp 2.5 inches
+
+=Main hypervisor=
+==Debian 12==
+ apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
+==Open vSwitch==
+ ovs-vsctl add-br swglobal
+ ovs-vsctl add-port swglobal vlan10 tag=10 \
+   -- set interface vlan10 type=internal
+ ovs-vsctl add-port swglobal vlan20 tag=20 \
+   -- set interface vlan20 type=internal
+ ovs-vsctl add-port swglobal enp1s0 tag=10
+
