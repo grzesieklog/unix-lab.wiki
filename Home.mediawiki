@@ -62,3 +62,11 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  	netmask 255.255.255.0
  	network 172.16.3.0
  	broadcast 172.16.3.255
+===Libvirt netrowks===
+ 
+ wget https://raw.githubusercontent.com/grzesieklog/unix-lab/main/hv/net/swglobal.xml
+ 
+ virsh net-define swglobal.xml
+ virsh net-start swglobal
+ virsh net-autostart swglobal
+ virsh net-list --all
