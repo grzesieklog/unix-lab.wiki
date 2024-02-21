@@ -34,11 +34,31 @@ Example used:
 =Main hypervisor=
 ==Debian 12==
  apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
-==Open vSwitch==
+===Kernel Same-page Merging (KSM)===
+https://www.kernel.org/doc/Documentation/vm/ksm.txt
+ apt install ksmtuned
+===Open vSwitch===
  ovs-vsctl add-br swglobal
  ovs-vsctl add-port swglobal vlan10 tag=10 \
    -- set interface vlan10 type=internal
  ovs-vsctl add-port swglobal vlan20 tag=20 \
    -- set interface vlan20 type=internal
  ovs-vsctl add-port swglobal enp1s0 tag=10
-
+===Network===
+ 
+ # cat /etc/network/interfaces
+ 
+ auto enp1s0
+ iface enp1s0 inet manual
+ 	ethernet-wol g
+ 
+ auto vlan10
+ iface vlan10 inet dhcp
+ 	pre-up /usr/bin/ip link set up enp1s0
+ 
+ auto vlan20
+ iface vlan20 inet static
+ 	address 172.16.3.1/24
+ 	netmask 255.255.255.0
+ 	network 172.16.3.0
+ 	broadcast 172.16.3.255
