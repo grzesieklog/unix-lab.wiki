@@ -35,7 +35,7 @@ Example used:
  Level 2
                              VM www1   VM db1  VM glb   VM cdn
                                 |        |       |        |
- =============================vnat1====vnat2===vnat1====vnat2==
+ =============================vnet1====vnet2===vnet1====vnet2==
  Level 1                        |        |       |        |
                                 ----------       ----------
                                         |         |
@@ -43,7 +43,7 @@ Example used:
                                         |         |
          VM gateway  VM strorage     VM hv2     VM hv3 
             |           |               |         |
- =========vnat1=======vnat2===========vnet3=====vnat4==========
+ =========vnet1=======vnet2===========vnet3=====vnet4==========
  Level 0    |           |               |         |
             -----------------OVS1------------------ 
                               |
