@@ -72,6 +72,12 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
    -- set interface vlan20 type=internal
  ovs-vsctl add-port swglobal enp1s0 tag=10
 ===Network===
+====Weak of LAN====
+ 
+ apt install ethtool
+ ethtool -s enp1s0 wol g
+
+====Address====
  
  # cat /etc/network/interfaces
  
