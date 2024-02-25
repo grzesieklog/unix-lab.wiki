@@ -65,11 +65,13 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  hv:~# cat /sys/kernel/mm/ksm/pages_sharing
  3289
 ===Open vSwitch===
+====swhv0====
+ ovs-vsctl add-br swhv0
+ ovs-vsctl add-port swhv0 vlan20 tag=20 -- set interface vlan20 type=internal
+====swglobal====
  ovs-vsctl add-br swglobal
  ovs-vsctl add-port swglobal vlan10 tag=10 \
    -- set interface vlan10 type=internal
- ovs-vsctl add-port swglobal vlan20 tag=20 \
-   -- set interface vlan20 type=internal
  ovs-vsctl add-port swglobal enp1s0 tag=10
 ===Network===
 ====Weak of LAN====
