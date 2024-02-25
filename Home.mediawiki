@@ -55,6 +55,12 @@ Example used:
 =Main hypervisor=
 ==Debian 12==
  apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
+===KVM===
+ cat /etc/modprobe.d/kvm_intel.conf
+ options kvm-intel nested=1
+ options kvm-intel enable_shadow_vmcs=1
+ options kvm-intel enable_apicv=1
+ options kvm-intel ept=1
 ===Kernel Same-page Merging (KSM)===
 https://www.kernel.org/doc/Documentation/vm/ksm.txt
  apt install ksmtuned
