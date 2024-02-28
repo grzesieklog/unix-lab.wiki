@@ -29,7 +29,7 @@ Example used:
  Western Digital WD Blue WD6400AAKS 640GB 7200 RPM 16MB
  Western Digital WD Blue WD5000AAKX 500GB 7200 RPM 16MB
  Western Digital WD Blue WD5000AAKX 500GB 7200 RPM 16MB
- Western Digital Blue Mobile WDC WD5000LPCX-75VHAT0 5400 rmp 2.5 inches
+ Western Digital Blue Mobile WDC WD5000LPCX-75VHAT0 5400 rpm 2.5 inches
 =Architecture=
  ==============================================================
  Level 2
@@ -39,15 +39,17 @@ Example used:
  Level 1                        |        |       |        |
                                 ----------       ----------
                                         |         |
-                                       OVS2      OVS3
-                                        |         |
-         VM gateway  VM strorage     VM hv2     VM hv3 
-            |           |               |         |
- =========vnet1=======vnet2===========vnet3=====vnet4==========
- Level 0    |           |               |         |
-            -----------------OVS1------------------ 
-                              |
-                            OS hv
+                                      swglobal   swglobal
+                                        |   ¦vxlan|    ¦vxlan
+         VM gateway  VM strorage     VM hv2 ¦   VM hv3 ¦
+            |           |               |   ¦     |    ¦
+ =========vnet1=======vnet2===========vnet3=¦===vnet4==¦=======
+ Level 0    |           |               |   ¦     |    ¦
+            ---------------         --------¦------    ¦
+                          |         |       ¦          ¦
+                          ---swhv0--     swglobal-------
+                              |             |
+                            OS hv------------
                               |
  ==========================enp1s0==============================
                               |
