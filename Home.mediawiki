@@ -76,11 +76,15 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
 ====swhv0====
  ovs-vsctl add-br swhv0
  ovs-vsctl add-port swhv0 vlan20 tag=20 -- set interface vlan20 type=internal
+
+ ovs-vsctl set int swhv0 mtu_request=2000
 ====swglobal====
  ovs-vsctl add-br swglobal
  ovs-vsctl add-port swglobal vlan10 tag=10 \
    -- set interface vlan10 type=internal
  ovs-vsctl add-port swglobal enp1s0 tag=10
+
+ ovs-vsctl set int swglobal mtu_request=2000
 ===Network===
 ====Weak of LAN====
  
