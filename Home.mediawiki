@@ -41,13 +41,14 @@ Example used:
                                         |         |
                                       swglobal   swglobal
                                         |   ¦vxlan|    ¦vxlan
-         VM gateway  VM strorage     VM hv2 ¦   VM hv3 ¦
-            |           |               |   ¦     |    ¦
- =========vnet1=======vnet2===========vnet3=¦===vnet4==¦=======
- Level 0    |           |               |   ¦     |    ¦
-            ---------------         --------¦------    ¦
-                          |         |       ¦          ¦
-                          ---swhv0--     swglobal-------
+     VM gateway      VM strorage     VM hv2 ¦   VM hv3 ¦
+      |     |           |               |   ¦     |    ¦
+ ==vnet0==vnet1=======vnet2===========vnet3=¦===vnet4==¦=======
+ Level|0    |trunk      |               |   ¦     |    ¦
+      |     ---------------         --------¦------    ¦
+      |trunk              |         |       ¦          ¦
+      |                   ---swhv0--  |--swglobal-------
+      ------------------------|-------|     |
                               |             |
                             OS hv------------
                               |
