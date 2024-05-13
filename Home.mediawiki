@@ -55,7 +55,7 @@ Example used:
  ==========================enp1s0==============================
                               |
                               MT
-=Main hypervisor=
+=Main hypervisor (hv0)=
 ==Debian 12==
  apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
 ===KVM===
