@@ -55,6 +55,12 @@ Example used:
  ==========================enp1s0==============================
                               |
                               MT
+==MTU (1500 inside, 1500 outside)==
+ tunel VXLAN   65000
+ OVS swglobal  2000
+ OVS swhv0     2000
+ VM gateway    2000
+ VM hvX        2000
 =Main hypervisor (hv0)=
 ==Debian 12==
  apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
