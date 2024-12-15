@@ -45,9 +45,9 @@ Example used:
       |     |           |               |   ¦     |    ¦
  ==vnet0==vnet1=======vnet2===========vnet3=¦===vnet4==¦=======
  Level|0    |trunk      |               |   ¦     |    ¦
-      |     ---------------         --------¦------    ¦
-      |trunk              |         |       ¦          ¦
-      |                   ---swhv0--  |--swglobal-------
+      |     -----------------swhv0----------¦------    ¦
+      |trunk                                ¦          ¦
+      |                               |--swglobal-------
       ------------------------|-------|     |
                               |             |
                             OS hv------------
@@ -131,3 +131,23 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
 
  /mnt/raid/   - mount LV labraid
  /mnt/noraid/ - mount other disk
+=Hypervisor 2 (hv2)=
+==Debian 12==
+ apt install --no-install-recommends qemu-system libvirt-clients libvirt-daemon-system
+ apt install --no-install-recommends qemu-utils
+ apt install --no-install-recommends openvswitch-switch
+===Libvirt netrowks===
+ apt install --no-install-recommends git
+ git clone https://github.com/grzesieklog/unix-lab.git
+ virsh net-define unix-lab/hv/net/swglobal.xml 
+ virsh net-start swglobal
+ virsh net-autostart swglobal
+ virsh net-list --all
+===Open vSwitch===
+ ovs-vsctl add-br swglobal
+ ovs-vsctl add-port swglobal vxlan_hv0 -- set interface vxlan_hv0 type=vxlan options:remote_ip=172.16.3.1 options:key=flow
+ 
+ hv0: ovs-vsctl add-port swglobal vxlan_hv2 -- set interface vxlan_hv2 type=vxlan options:remote_ip=172.16.3.11 options:key=flow
+ 
+ ovs-vsctl set int swglobal mtu_request=2000
+===Network===
