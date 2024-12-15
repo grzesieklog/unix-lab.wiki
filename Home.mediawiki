@@ -136,6 +136,18 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  apt install --no-install-recommends qemu-system libvirt-clients libvirt-daemon-system
  apt install --no-install-recommends qemu-utils
  apt install --no-install-recommends openvswitch-switch
+===Network===
+ auto enp1s0
+ allow-hotplug enp1s0
+ iface enp1s0 inet static
+ 	address 172.16.3.11/24
+ 	gateway 172.16.3.6
+ 	dns-nameservers 172.16.3.6
+ 	dns-nameservers 1.1.1.1
+ 	dns-search lab
+===Storage===
+ mkdir /mnt/raid
+ mkdir /mnt/noraid
 ===Libvirt netrowks===
  apt install --no-install-recommends git
  git clone https://github.com/grzesieklog/unix-lab.git
@@ -145,9 +157,7 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  virsh net-list --all
 ===Open vSwitch===
  ovs-vsctl add-br swglobal
- ovs-vsctl add-port swglobal vxlan_hv0 -- set interface vxlan_hv0 type=vxlan options:remote_ip=172.16.3.1 options:key=flow
- 
- hv0: ovs-vsctl add-port swglobal vxlan_hv2 -- set interface vxlan_hv2 type=vxlan options:remote_ip=172.16.3.11 options:key=flow
- 
  ovs-vsctl set int swglobal mtu_request=2000
-===Network===
+ ovs-vsctl add-port swglobal vxlan_hv0 -- set interface vxlan_hv0 type=vxlan options:remote_ip=172.16.3.1 options:key=flow
+ Do it in hv0:
+ hv0: ovs-vsctl add-port swglobal vxlan_hv2 -- set interface vxlan_hv2 type=vxlan options:remote_ip=172.16.3.11 options:key=flow
