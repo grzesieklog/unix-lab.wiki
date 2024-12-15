@@ -159,5 +159,5 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  ovs-vsctl add-br swglobal
  ovs-vsctl set int swglobal mtu_request=2000
  ovs-vsctl add-port swglobal vxlan_hv0 -- set interface vxlan_hv0 type=vxlan options:remote_ip=172.16.3.1 options:key=flow
- Do it in hv0:
- hv0: ovs-vsctl add-port swglobal vxlan_hv2 -- set interface vxlan_hv2 type=vxlan options:remote_ip=172.16.3.11 options:key=flow
+Do it in <b>hv0</b>:
+ ovs-vsctl add-port swglobal vxlan_hv2 -- set interface vxlan_hv2 type=vxlan options:remote_ip=172.16.3.11 options:key=flow
