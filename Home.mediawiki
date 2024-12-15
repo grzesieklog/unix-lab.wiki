@@ -64,6 +64,9 @@ Example used:
 =Main hypervisor (hv0)=
 ==Debian 12==
  apt install --no-install-recommends qemu-system qemu-utils libvirt-clients libvirt-daemon-system openvswitch-switch virtinst
+===Services===
+ systemctl stop exim4.service 
+ systemctl disable exim4.service
 ===KVM===
  cat /etc/modprobe.d/kvm_intel.conf
  options kvm-intel nested=1
