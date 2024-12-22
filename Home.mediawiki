@@ -136,6 +136,13 @@ https://www.kernel.org/doc/Documentation/vm/ksm.txt
  /mnt/noraid/ - mount other disk
 =Hypervisor 2 (hv2)=
 ==Debian 12==
+===Kernel Cloud Image===
+ apt install linux-image-cloud-amd64
+ reboot
+ apt autoremove
+ reboot
+ apt remove linux-image-amd64
+===qemu + openvswitch===
  apt install --no-install-recommends qemu-system libvirt-clients libvirt-daemon-system
  apt install --no-install-recommends qemu-utils
  apt install --no-install-recommends openvswitch-switch
