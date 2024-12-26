@@ -248,6 +248,7 @@ Do it in <b>hv0</b>:
  virsh -c lxc:///system define /root/cdn1.xml
  virsh -c lxc:///system start cdn1
  virsh -c lxc:///system autostart cdn1
+ virsh -c lxc:///system console cdn1
 ===Inside container===
  useradd -m -s /bin/bash grzesiek
  hostnamectl hostname CDN1
