@@ -252,7 +252,7 @@ Do it in <b>hv0</b>:
 ===Inside container===
  useradd -m -s /bin/bash grzesiek
  hostnamectl hostname CDN1
- vim /etc/systemd/network/vlan100.network
+ vim /etc/systemd/network/vlan100.network   # IPForward=ipv4
  vim /etc/systemd/network/vlan102.network
  vim /etc/systemd/network/vlan103.network
  systemctl restart systemd-networkd
@@ -260,9 +260,7 @@ Do it in <b>hv0</b>:
  systemctl restart systemd-resolved.service
  vim /etc/hosts
  apt update
- apt --no-install-recommends install bash-completion
- apt --no-install-recommends install openssh-server
- apt --no-install-recommends install less
+ apt --no-install-recommends install bash-completion openssh-server less bird traceroute tcpdump
  vim /etc/ssh/sshd_config
  systemctl restart sshd
 
