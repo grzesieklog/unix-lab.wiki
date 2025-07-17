@@ -216,7 +216,7 @@ Do it in <b>hv0</b>:
  tar -xf /opt/rootfs.tar.xz -C /opt/isp2r3/
  
  grep root /etc/shadow
- vim /opt/cdn1/etc/shadow
+ vim /opt/isp2r3/etc/shadow
  #cp isp2r2.xml isp2r3.xml
  vim isp2r3.xml 
  <domain type='lxc'>
@@ -293,7 +293,8 @@ Do it in <b>hv0</b>:
 
 ===Inside container===
  useradd -m -s /bin/bash grzesiek
- hostnamectl hostname CDN1
+ passwd grzesiek
+ hostnamectl hostname isp2r3
  vim /etc/systemd/network/vlan100.network   # IPForward=ipv4
  vim /etc/systemd/network/vlan102.network
  vim /etc/systemd/network/vlan103.network
@@ -303,6 +304,6 @@ Do it in <b>hv0</b>:
  vim /etc/hosts
  apt update
  apt --no-install-recommends install bash-completion openssh-server less bird traceroute tcpdump nftables dnsutils
- vim /etc/ssh/sshd_config
+ vim /etc/ssh/sshd_config  # PermitRootLogin yes
  systemctl restart sshd
 
