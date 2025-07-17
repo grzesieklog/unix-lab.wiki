@@ -211,7 +211,7 @@ Do it in <b>hv0</b>:
 ===Container===
  
  wget https://images.linuxcontainers.org/images/debian/bookworm/amd64/cloud/20241224_05:24/rootfs.tar.xz -O /opt/rootfs.tar.xz
-
+ 
  mkdir /opt/isp2r3
  tar -xf /opt/rootfs.tar.xz -C /opt/isp2r3/
  
