@@ -215,6 +215,7 @@ Do it in <b>hv0</b>:
  mkdir /opt/isp2r3
  tar -xf /opt/rootfs.tar.xz -C /opt/isp2r3/
  
+ grep root /etc/shadow
  vim /opt/cdn1/etc/shadow
  #cp isp2r2.xml isp2r3.xml
  vim isp2r3.xml 
