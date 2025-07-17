@@ -189,6 +189,9 @@ Do it in <b>hv0</b>:
  lxc.net.0.link = swglobal
  cat /etc/default/lxc-net
  USE_LXC_BRIDGE="false"
+
+ grep uri_default /etc/libvirt/libvirt.conf 
+ uri_default = "lxc:///system"
 ===Libvirt + openvswitch===
  apt install --no-install-recommends openvswitch-switch
  apt install --no-install-recommends libvirt-clients libvirt-daemon-system libvirt-daemon-driver-lxc
@@ -206,14 +209,17 @@ Do it in <b>hv0</b>:
  hv0:
  ovs-vsctl add-port swglobal vxlan_lxc1 -- set interface vxlan_lxc1 type=vxlan options:remote_ip=172.16.3.12 options:key=flow
 ===Container===
+ 
  wget https://images.linuxcontainers.org/images/debian/bookworm/amd64/cloud/20241224_05:24/rootfs.tar.xz -O /opt/rootfs.tar.xz
- mkdir /opt/cdn1
- tar -xf /opt/rootfs.tar.xz -C /opt/cdn1/
+
+ mkdir /opt/isp2r3
+ tar -xf /opt/rootfs.tar.xz -C /opt/isp2r3/
  
  vim /opt/cdn1/etc/shadow
- cat cdn1.xml 
+ #cp isp2r2.xml isp2r3.xml
+ vim isp2r3.xml 
  <domain type='lxc'>
-   <name>cdn1</name>
+   <name>isp2r3</name>
    <memory unit='KiB'>1048576</memory>
    <os>
      <type>exe</type>
@@ -227,31 +233,63 @@ Do it in <b>hv0</b>:
    <devices>
      <emulator>/usr/lib/libvirt/libvirt_lxc</emulator>
      <filesystem type='mount'>
-       <source dir='/opt/cdn1'/>
+       <source dir='/opt/isp2r3'/>
        <target dir='/'/>
      </filesystem>
      <interface type='network'>
        <source network='swglobal' portgroup='vlan100'/>
        <model type='virtio'/>
+       <target dev='isp2r3lan100'/>
      </interface>
      <interface type='network'>
-       <source network='swglobal' portgroup='vlan102'/>
+       <source network='swglobal' portgroup='vlan108'/>
        <model type='virtio'/>
+       <target dev='isp2r3lan108'/>
      </interface>
      <interface type='network'>
-       <source network='swglobal' portgroup='vlan103'/>
+       <source network='swglobal' portgroup='vlan501'/>
        <model type='virtio'/>
+       <target dev='isp2r3lan501'/>
+     </interface>
+     <interface type='network'>
+       <source network='swglobal' portgroup='vlan503'/>
+       <model type='virtio'/>
+       <target dev='isp2r3lan503'/>
+     </interface>
+     <interface type='network'>
+       <source network='swglobal' portgroup='vlan504'/>
+       <model type='virtio'/>
+       <target dev='isp2r3lan504'/>
+     </interface>
+     <interface type='network'>
+       <source network='swglobal' portgroup='blackhole98'/>
+       <model type='virtio'/>
+       <target dev='isp2r3bh5'/>
+     </interface>
+     <interface type='network'>
+       <source network='swglobal' portgroup='blackhole98'/>
+       <model type='virtio'/>
+       <target dev='isp2r3bh6'/>
+     </interface>
+     <interface type='network'>
+       <source network='swglobal' portgroup='vlan99'/>
+       <model type='virtio'/>
+       <target dev='isp2r3lan99'/>
      </interface>
      <console type='pty' />
    </devices>
  </domain>
- virsh -c lxc:///system define /root/cdn1.xml
- virsh -c lxc:///system start cdn1
- virsh -c lxc:///system autostart cdn1
- virsh -c lxc:///system console cdn1
+ virsh define /root/isp2r3.xml
+ cp /opt/isp2r2/etc/systemd/network/vlan99.network /opt/isp2r3/etc/systemd/network/
+ cp /opt/isp2r2/etc/systemd/network/vlan100.network /opt/isp2r3/etc/systemd/network/
+ # set IP for MGMT and Start Internet
+ vim /opt/isp2r3/etc/systemd/network/
+ vim /opt/isp2r3/etc/systemd/network/
+ virsh autostart isp2r3
+ virsh start isp2r3
+ virsh console isp2r3
 
- grep uri_default /etc/libvirt/libvirt.conf 
- uri_default = "lxc:///system"
+
 ===Inside container===
  useradd -m -s /bin/bash grzesiek
  hostnamectl hostname CDN1
