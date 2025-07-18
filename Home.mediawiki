@@ -6,9 +6,10 @@ This project is a recipe how that Unix Lab can by created for all. Our goals is 
 </p>
 
 ==Project Assumptions==
-* not out-of-box solutions (custom setup)
 * all in one hardware box (arch amd64)
+* not out-of-box solutions (custom setup)
 * no GUI
+* only core system parts (no most famous solutions)
 * build at least cost (minimal RAM consumption)
 * speed and security is secondary (education purpose)
 * easy to maintain, only core open source projekt (complex configuration testing inside the lab)
