@@ -303,7 +303,7 @@ Do it in <b>hv0</b>:
  systemctl restart systemd-resolved.service
  vim /etc/hosts
  apt update
- apt --no-install-recommends install bash-completion openssh-server less bird traceroute tcpdump nftables dnsutils
+ apt --no-install-recommends install bash-completion openssh-server less bird2 traceroute tcpdump nftables dnsutils
  vim /etc/ssh/sshd_config  # PermitRootLogin yes
  systemctl restart sshd
 
