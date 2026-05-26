@@ -1,19 +1,19 @@
 =Project Unix Lab=
 <p>
-Learning in own lab environment sometimes is more effective than in production. Today available technology offering possibilities to reproduce architecture of Internet, private networks, routers and servers in virtual environment. That all is an application areas of Unix system.
+Learning in your own lab environment is sometimes more effective than in production. Today's technology offers the possibility to reproduce the architecture of the Internet, private networks, routers, and servers in a virtual environment. These are all application areas of Unix systems.
 </p><p>
-This project is a recipe how that Unix Lab can by created for all. Our goals is build most effective and minimalis environment that allows run virtual systems and network which you need.
+This project is a guide on how a Unix Lab can be created by anyone. Our goal is to build the most effective and minimalist environment that allows you to run the virtual systems and networks you need.
 </p>
 
 ==Project Assumptions==
-* all in one hardware box (arch amd64)
-* not out-of-box solutions (custom setup)
-* no GUI
-* only core system parts (no most famous solutions)
-* build at least cost (minimal RAM consumption)
-* speed and security is secondary (education purpose)
-* easy to maintain, only core open source projekt (complex configuration testing inside the lab)
-* use nested virtualization (testing different hypervisor configuration inside)
+* All-in-one hardware box (amd64 architecture)
+* No out-of-the-box solutions (custom setup)
+* No GUI
+* Only core system components (no mainstream solutions)
+* Built at minimal cost (lowest possible RAM consumption)
+* Speed and security are secondary (educational purposes)
+* Easy to maintain, using only core open-source projects (testing complex configurations inside the lab)
+* Use of nested virtualization (testing different hypervisor configurations inside)
 
 =Software=
 * [https://en.wikipedia.org/wiki/Debian Debian GNU/Linux]
