@@ -16,13 +16,13 @@ This project is a guide on how a Unix Lab can be created by anyone. Our goal is 
 * Use of nested virtualization (testing different hypervisor configurations inside)
 
 =Software=
-* [https://en.wikipedia.org/wiki/Debian Debian GNU/Linux]
-* [https://en.wikipedia.org/wiki/Open_vSwitch Open vSwitch]
-* [https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine KVM]/[https://en.wikipedia.org/wiki/QEMU QEMU]
-* [https://en.wikipedia.org/wiki/Libvirt libvirt]/[https://www.libvirt.org/manpages/virsh.html virsh]
+* [https://en.wikipedia.org/wiki/Debian Debian GNU/Linux] as the core operating system
+* [https://en.wikipedia.org/wiki/Open_vSwitch Open vSwitch] for virtual networks
+* [https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine KVM]/[https://en.wikipedia.org/wiki/QEMU QEMU] as the core hypervisor
+* [https://en.wikipedia.org/wiki/Libvirt libvirt]/[https://www.libvirt.org/manpages/virsh.html virsh] for minimal management
 
 =Hardware=
-Example used:
+This is a list of hardware components for my lab setup:
  ATX CHIEFTEC GPS-600A8 600W
  MSI B360M-PRO-VDH mATX
  Intel Pentium GOLD G5400, 2x 3.7GHz, 4MB
@@ -32,6 +32,15 @@ Example used:
  Western Digital WD Blue WD5000AAKX 500GB 7200 RPM 16MB
  Western Digital Blue Mobile WDC WD5000LPCX-75VHAT0 5400 rpm 2.5 inches
 =Architecture=
+We define three system layers in the lab, two of which are virtualized:
+* Level 0 (L0): A bare-metal system which works as the main hypervisor (hostname: hv0).
+* Level 1 (L1): A virtual hypervisor with nested virtualization, or a virtual machine with container technology (hostnames, e.g., hv1, hv2, lxc1, lxc2).
+* Level 2 (L2): A container or a nested virtual machine hosted on top of L1.
+<br />
+L1 may also host virtual machines to help maintain the lab (e.g., gateway, storage).
+<br /><br />
+We use nested virtualization to test different hypervisors and modify them remotely. If something fails, I can handle everything above L0 via SSH or VNC, without the need to connect a physical keyboard and monitor to the physical server. Updating the L0 hypervisor is a critical task, which is why we intentionally keep this system's software and configuration to a minimum.
+
  ==============================================================
  Level 2
                              VM www1   VM db1  VM glb   VM cdn
@@ -56,7 +65,18 @@ Example used:
  ==========================enp1s0==============================
                               |
                               MT
-==MTU (1500 inside, 1500 outside)==
+==Network==
+To provide network connectivity and isolation (VLANs), we use two virtual switches. The first switch is <code>swhv0</code>; it is created on the <code>hv0</code> system (L0) and provides networking for L1 machines. The second switch is named <code>swglobal</code> and is created on L0 and L1 hosts (except for management hosts). It has the same name on every machine, and we connect them together using VXLAN tunnels. This allows us to create an overlay network for L1 machines/containers.
+===Gateway===
+The lab's virtual network is designed so that its configuration is completely independent of the external network. In other words, if we physically move our lab to a differently configured network, it will continue to operate in the same way. The physical lab is connected via an RJ-45 cable to any router with a DHCP server. The machine's physical port is connected to the <code>swglobal</code> switch as VLAN <code>10</code>. The router's DHCP assigns two IP addresses: one for <code>hv0</code> and the other for the <code>gateway</code> virtual machine. This allows us to connect directly to <code>hv0</code> or the <code>gateway</code> from our home network.
+<br /><br />
+The <code>gateway</code> machine acts as the core router for the virtual networks. It serves as the default gateway for all lab machines to access the Internet and also functions as a VPN server. Lab access is achieved by establishing a VPN tunnel from our PC to the <code>gateway</code> machine. Then, through the VPN tunnel, we log into a dedicated container (on L1), from which we can connect directly to any machine in the lab.
+<br /><br />
+Every machine in the lab has at least two network interfaces. One of them is always dedicated to a direct connection with a special management VLAN <code>100</code>, ensuring we can always log into the machine even if it loses access to its primary network.
+<br /><br />
+Additionally, the gateway hosts a DNS service with two domains: <code>.lab</code> and <code>.adm</code>. Each machine/container has a hostname in both. The <code>.adm</code> domain is mapped to VLAN <code>100</code> and used for management to bypass internal lab routing.
+===MTU (1500 inside/outside)===
+Virtual machines must communicate with the Internet, so we need to ensure their default MTU is not restricted by the MTU of the virtual network components. Therefore, we set the MTU to <code>2000</code> for virtual switches and <code>65000</code> for VXLAN tunnels.
  tunel VXLAN   65000
  OVS swglobal  2000
  OVS swhv0     2000
